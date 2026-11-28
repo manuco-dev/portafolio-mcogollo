@@ -14,6 +14,33 @@
     max-width: 1136px;
 }
 
+/* Entrada por CSS: se reproduce en cuanto llega el HTML, sin esperar a React */
+@keyframes hero-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.hero-anim {
+    animation: hero-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-anim-1 { animation-delay: 0s; }
+.hero-anim-2 { animation-delay: 0.04s; }
+.hero-anim-3 { animation-delay: 0.08s; }
+.hero-anim-4 { animation-delay: 0.12s; }
+
+@keyframes hero-photo-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-anim,
+    .hero-photo {
+        animation: none !important;
+    }
+}
+
 /* Retrato con marco fino */
 .hero-photo {
     display: none;

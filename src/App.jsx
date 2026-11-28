@@ -31,21 +31,40 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
+/**
+ * Armazon de la app sin router, para poder renderizarlo tambien en el servidor
+ * (scripts/prerender.mjs lo envuelve en un StaticRouter).
+ */
+export function AppShell() {
+  return (
+    <div className="app-container">
+      <Navbar />
+      <AnimatedRoutes />
+      <Footer />
+    </div>
+  );
+}
+
+/** Envoltorio de cliente: animaciones + router del navegador. */
+export function Providers({ children }) {
   return (
     // domAnimation carga solo lo necesario (sin drag ni layout animations)
     <LazyMotion features={domAnimation} strict>
       {/* Respeta la preferencia del sistema: sin animaciones si el usuario las desactiva */}
       <MotionConfig reducedMotion="user">
-        <Router>
-          <div className="app-container">
-            <Navbar />
-            <AnimatedRoutes />
-            <Footer />
-          </div>
-        </Router>
+        {children}
       </MotionConfig>
     </LazyMotion>
+  );
+}
+
+function App() {
+  return (
+    <Providers>
+      <Router>
+        <AppShell />
+      </Router>
+    </Providers>
   );
 }
 

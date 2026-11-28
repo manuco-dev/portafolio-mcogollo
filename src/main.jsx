@@ -1,10 +1,20 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+const contenedor = document.getElementById('root')
+
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// En produccion el HTML llega prerenderizado: se hidrata para reutilizar el DOM.
+// En desarrollo esta vacio, asi que se monta desde cero.
+if (contenedor.hasChildNodes()) {
+  hydrateRoot(contenedor, app)
+} else {
+  createRoot(contenedor).render(app)
+}
