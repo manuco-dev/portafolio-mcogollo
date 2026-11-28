@@ -20,6 +20,18 @@ if (!doc.includes('<div id="root"></div>')) {
 }
 // Funcion como reemplazo para que los "$" del HTML no se interpreten
 doc = doc.replace('<div id="root"></div>', () => '<div id="root">' + marcado + '</div>');
+
+// Inlinea el CSS de la app: elimina un viaje de red que bloquea el primer pintado
+const enlace = doc.match(/<link[^>]+rel="stylesheet"[^>]+href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (enlace) {
+  const rutaCss = path.join(RAIZ, 'dist', enlace[1]);
+  if (fs.existsSync(rutaCss)) {
+    const css = fs.readFileSync(rutaCss, 'utf8');
+    doc = doc.replace(enlace[0], () => '<style>' + css + '</style>');
+    console.log('CSS inlineado: ' + Math.round(css.length / 1024) + ' KB.');
+  }
+}
+
 fs.writeFileSync(archivoHtml, doc);
 
 console.log('Prerender OK: ' + Math.round(marcado.length / 1024) + ' KB de HTML generados.');
