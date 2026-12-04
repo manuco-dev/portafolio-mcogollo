@@ -4,6 +4,12 @@ import './Portfolio.css';
 
 const projects = [
     {
+        title: "Concurso PGN",
+        category: "Web App / Educación",
+        image: "/concurso-pgn.webp",
+        link: "https://www.concursopgn.online/"
+    },
+    {
         title: "Concurso DIAN",
         category: "Web App / Educación",
         image: "/concurso-dian.webp",
