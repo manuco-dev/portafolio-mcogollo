@@ -1,19 +1,7 @@
 .principles-section {
-    padding: 6rem 0;
-    background: var(--bg-primary);
-    /* Keeps it clean like in the image */
-}
-
-.section-header {
-    margin-bottom: 3rem;
-}
-
-.section-title {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    text-align: left;
-    /* Image shows left-aligned */
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .principles-grid {
@@ -31,72 +19,86 @@
 @media (min-width: 1024px) {
     .principles-grid {
         grid-template-columns: repeat(4, 1fr);
-        /* 4 columns for desktop */
     }
 }
 
 .principle-card {
-    background: var(--bg-primary);
-    padding: 1.5rem;
-    border-radius: 8px;
+    background: var(--bg-elevated);
+    padding: 1.75rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .principle-card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-hover);
+}
+
+.principle-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
 }
 
 .principle-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1rem;
 }
 
-/* Specific colors matching the image */
 .principle-icon.blue {
-    background: #e0f2fe;
-    /* Light blue bg */
-    color: #0284c7;
-    /* Darker blue icon */
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.14);
 }
 
 .principle-icon.green {
-    background: #dcfce7;
-    /* Light green bg */
-    color: #16a34a;
-    /* Darker green icon */
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid rgba(5, 150, 105, 0.14);
 }
 
-/* Dark mode adjustments for icon bgs */
 [data-theme="dark"] .principle-icon.blue {
-    background: rgba(2, 132, 199, 0.2);
-    color: #38bdf8;
+    background: rgba(59, 130, 246, 0.14);
+    color: #60a5fa;
+    border-color: rgba(96, 165, 250, 0.2);
 }
 
 [data-theme="dark"] .principle-icon.green {
-    background: rgba(22, 163, 74, 0.2);
-    color: #4ade80;
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.2);
+}
+
+.principle-index {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
 }
 
 .principle-card h3 {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
 }
 
 .principle-card p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.6;
     text-align: left;
 }

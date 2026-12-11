@@ -1,101 +1,131 @@
 .about-section {
-    padding: 8rem 0;
-    background: var(--bg-primary);
-}
-
-.about-header {
-    text-align: center;
-    margin-bottom: 4rem;
-}
-
-.section-subtitle {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .about-content {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 4rem;
-    align-items: center;
+    gap: 3rem;
+    align-items: start;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 920px) {
     .about-content {
-        grid-template-columns: 1.5fr 1fr;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 4rem;
+        align-items: center;
     }
 }
 
 .about-text h3 {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
     color: var(--text-primary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .about-text p {
-    font-size: 1.1rem;
+    font-size: 1.03rem;
     color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    line-height: 1.72;
+    margin-bottom: 1.2rem;
 }
 
 .about-text strong {
     color: var(--text-primary);
+    font-weight: 600;
+}
+
+.about-stack {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.about-stack-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.stack-pills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.stack-pill {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.stack-pill:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
 }
 
 .about-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.1rem;
+}
+
+@media (min-width: 920px) {
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
 }
 
 .stat-item {
-    background: var(--bg-secondary);
-    padding: 2rem;
-    border-radius: 12px;
+    background: var(--bg-elevated);
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .stat-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-hover);
 }
 
 .stat-number {
-    display: block;
-    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    font-size: 2.15rem;
     font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+    color: var(--accent-text);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
 }
 
 .stat-label {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    font-weight: 500;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
-@media (max-width: 768px) {
-    .about-section {
-        padding: 4rem 0;
-    }
-
-    .about-text h3 {
-        font-size: 1.6rem;
-    }
-
-    .stat-item {
-        padding: 1.5rem;
-    }
-
-    .stat-number {
-        font-size: 2rem;
-    }
+.stat-detail {
+    font-size: 0.84rem;
+    color: var(--text-muted);
 }
